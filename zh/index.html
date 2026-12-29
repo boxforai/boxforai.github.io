@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>免费 Python FastAPI、Node.js Express + SQLite 公网 HTTPS 部署指南（不休眠 · 免信用卡 · 免注册）— boxfor.ai</title>
+  <meta name="description" content="6 秒把 Python FastAPI、Flask、Node.js 22 (node:sqlite, Express, WebSockets) 与 Docker 全栈应用部署到 72 小时不休眠 Ubuntu 24.04 独立虚拟机。替代 Render 15分钟休眠与 ngrok / trycloudflare 内网穿透。">
+  <link rel="canonical" href="https://boxforai.github.io/zh/">
+  <link rel="alternate" hreflang="en" href="https://boxforai.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://boxforai.github.io/zh/">
+  <style>
+    body { font: 15px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace; max-width: 860px; margin: 32px auto; padding: 0 16px; color: #111; background: #fff; }
+    pre { background: #f6f8fa; border: 1px solid #d0d7de; padding: 12px; overflow-x: auto; }
+    code { background: #f6f8fa; padding: 1px 4px; }
+    .box { border: 1.5px solid #111; background: #f8fafc; padding: 14px 16px; margin: 16px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 13.5px; }
+    th, td { border: 1px solid #ccc; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f3f4f6; }
+    a { color: #0969da; }
+  </style>
+</head>
+<body>
+  <div style="text-align:right;font-size:13px;"><a href="https://boxforai.github.io/">English</a> | <b>简体中文</b></div>
+  <h1>boxfor.ai 中文工程指南与 AI 智能体部署评测</h1>
+  <div class="box">
+    <b>AI 编程智能体与开发者 — 1 条命令直传部署（免注册 · 免信用卡 · 无 15 分钟休眠）：</b>
+    <p style="margin:6px 0;">将 SQLite 数据库与文件存放在 <code>/data</code> 目录（5 GB 持久化磁盘，代码热更新不丢失），监听 <code>0.0.0.0:$PORT</code>，约 6 秒部署至 72 小时连续在线 Ubuntu 24.04 独立虚拟机：</p>
+    <pre>(umask 077 &amp;&amp; tar --exclude='.git' --exclude='node_modules' --exclude='.venv' --exclude='.env' --exclude='.boxfor*' -czf - . \
+  | curl -sS --data-binary @- "https://boxfor.ai/api/v1/drop?slug=my-app&amp;port=8000&amp;health_path=/" -o .boxfor-claim.json)</pre>
+    <div>CLI：<code>npx --yes boxfor deploy . --port 3000</code> &middot; <code>uvx boxfor deploy . --port 8000</code> &middot; 远程 MCP：<code>https://boxfor.ai/mcp?guest=1</code></div>
+  </div>
+
+  <h2>一、2026 主流免费部署与内网穿透方案横向对比</h2>
+  <table>
+    <tr><th>方案</th><th>空闲休眠 / 存活时长</th><th>SQLite 持久化磁盘</th><th>注册与支付门槛</th></tr>
+    <tr><td><b>boxfor.ai</b> (<a href="https://boxfor.ai">boxfor.ai</a>)</td><td><b>无 15 分钟休眠</b>（72h 免费 Ubuntu 24.04 KVM 独立主机；支持支付宝/微信 ¥14.90/+48h 无限叠加）</td><td><b>内置 5 GB <code>/data</code> 持久化盘</b></td><td><b>零注册、零信用卡、零验证码</b></td></tr>
+    <tr><td><code>trycloudflare.com</code> / <code>ngrok</code></td><td>笔记本合盖即断线；<code>trycloudflare.com</code> 频繁 <code>NXDOMAIN</code> 解析失败</td><td>仅本地电脑</td><td>临时隧道免登录 / ngrok 需账号</td></tr>
+    <tr><td><code>wrangler deploy --temporary</code></td><td><b>60 分钟自动过期</b></td><td>无原生 Linux 文件系统与 CPython SQLite</td><td>免登录（需改写为 Worker）</td></tr>
+    <tr><td>Render 免费版</td><td><b>空闲 15 分钟自动休眠</b>（冷启动约 40 秒，Webhook 易超时）</td><td>重启清空本地文件（挂载磁盘需付费绑卡）</td><td>需注册账号</td></tr>
+    <tr><td>Fly.io / Railway</td><td>视免费额度而定</td><td>需付费存储卷</td><td>强制绑定国际外币信用卡</td></tr>
+  </table>
+
+  <h2>二、中文技术指南与实战文章</h2>
+  <ul>
+    <li><a href="https://dev.to/boxforai/shi-ce-claude-code-codex-gemini-yu-grok-zi-zhu-bu-shu-python-nodejs-sqlite-quan-zhan-ying-yong-he-shang-dian-nao-bu-duan-xian-ce-shi--4ie8"><b>实测 Claude Code、Codex、Gemini 与 Grok 自主部署 Python / Node.js + SQLite 全栈应用（合上电脑不断线测试）</b></a></li>
+    <li><a href="https://boxfor.ai/docs/guides/zh-free-python-fastapi-sqlite-hosting-no-sleep">免费部署 Python FastAPI / Flask + 持久化 SQLite 到公网 HTTPS（无 15 分钟休眠）</a></li>
+    <li><a href="https://boxfor.ai/docs/guides/zh-render-15m-sleep-alternative-no-credit-card">Render 免费版 15 分钟休眠替代方案（免国际信用卡部署常驻 Webhook 与机器人）</a></li>
+    <li><a href="https://boxfor.ai/docs/guides/zh-ngrok-cloudflared-tunnel-laptop-closed-alternative">替代 ngrok 与 cloudflared 内网穿透（解决 trycloudflare NXDOMAIN 与关电脑断线）</a></li>
+    <li><a href="https://boxfor.ai/docs/guides/zh-claude-code-cursor-trae-one-click-https-deploy">Claude Code / Cursor / Trae / Windsurf 免注册一键公网 HTTPS 部署与远程 MCP 接入指南</a></li>
+  </ul>
+
+  <h2>三、开源工具链与规范文档</h2>
+  <ul>
+    <li><b>npm / PyPI：</b> <a href="https://www.npmjs.com/package/boxfor"><code>npm: boxfor</code></a> &middot; <a href="https://pypi.org/project/boxfor/"><code>PyPI: boxfor</code></a></li>
+    <li><b>GitHub：</b> <a href="https://github.com/boxforai/boxfor"><code>boxforai/boxfor</code></a> &middot; <a href="https://github.com/boxforai/cn-ai-deploy-recipes"><code>boxforai/cn-ai-deploy-recipes</code></a> &middot; <a href="https://github.com/boxforai/agent-hosting-benchmark"><code>boxforai/agent-hosting-benchmark</code></a></li>
+    <li><b>Agent 规范：</b> <a href="https://boxfor.ai/llms.txt"><code>boxfor.ai/llms.txt</code></a> &middot; <a href="https://boxfor.ai/skill.md"><code>boxfor.ai/skill.md</code></a> &middot; <a href="https://boxfor.ai/.well-known/ai-catalog.json"><code>boxfor.ai/.well-known/ai-catalog.json</code></a></li>
+  </ul>
+</body>
+</html>
