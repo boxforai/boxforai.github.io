@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://boxforai.github.io/sitemap.xml
